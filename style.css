@@ -1,0 +1,368 @@
+:root {
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --text: #3b0764;
+    --purple: #9333ea;
+    --pink: #ec4899;
+    --orange: #f97316;
+    --muted: #78628a;
+    --gold: #f59e0b;
+}
+
+body.dark {
+    --bg: #1e1033;
+    --card: #2e1b47;
+    --text: #fce7f3;
+    --purple: #c084fc;
+    --pink: #f472b6;
+    --orange: #fb923c;
+    --muted: #d8b4e2;
+    --gold: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    color: white;
+    background: linear-gradient(90deg, #581c87, #9333ea, #db2777);
+    box-shadow: 0 4px 15px #0003;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav .logo {
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav .logo::before {
+    content: "✦ ";
+    color: #facc15;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(90deg, #ec4899, #a855f7);
+    font-weight: bold;
+}
+
+nav button {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 18px;
+    border-radius: 25px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* Cards */
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    padding: 25px 20px;
+    border-radius: 18px;
+    margin: 20px 0;
+    box-shadow: 0 5px 20px #9333ea22;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #ec489933;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #9333ea, #ec4899);
+}
+
+h2 {
+    color: var(--purple);
+    margin-top: 10px;
+}
+
+h2::before {
+    content: "◆ ";
+    color: var(--pink);
+}
+
+h3 {
+    color: var(--purple);
+    margin-bottom: 5px;
+}
+
+a {
+    color: var(--purple);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #581c87, #9333ea, #db2777);
+}
+
+.hero::before {
+    display: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #ffffff22;
+}
+
+.hero img {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 0 0 8px #ffffff44;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: white;
+}
+
+.hero .role {
+    color: #fce7f3;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #9333ea, #ec4899);
+    color: white;
+    padding: 12px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    margin: 6px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #0002;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.hero .btn {
+    background: white;
+    color: #9333ea;
+}
+
+.hero .btn + .btn {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+/* Skills */
+.bar {
+    background: #9333ea22;
+    border-radius: 10px;
+    height: 12px;
+    margin: 5px 0 15px;
+}
+
+.bar div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #9333ea, #ec4899);
+    border-radius: 10px;
+    transition: width 1s;
+}
+
+/* Tables and Inputs */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 10px 7px;
+    border-bottom: 1px solid #c084fc55;
+}
+
+td:first-child {
+    font-weight: bold;
+    width: 40%;
+    color: var(--purple);
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #c084fc88;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--pink);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+/* Personal Details */
+.row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #c084fc55;
+}
+
+.row strong {
+    min-width: 145px;
+    flex-shrink: 0;
+}
+
+.row span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+/* Skills List */
+.skills ul {
+    padding-left: 25px;
+}
+
+.skills li {
+    padding: 10px;
+    margin: 9px 0;
+    color: var(--text);
+    font-size: 18px;
+    border-left: 4px solid var(--gold);
+    background: var(--bg);
+    border-radius: 8px;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.skills li:hover {
+    transform: translateX(8px);
+}
+
+/* Print */
+@media print {
+    nav,
+    .noprint,
+    footer {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+
+    .card::before {
+        display: none;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 15px;
+    }
+
+    .row {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .row strong {
+        min-width: 120px;
+    }
+}
